@@ -1,3 +1,4 @@
+import axios from 'axios';
 import React from 'react'
 import { useState } from 'react';
 import { useEffect } from 'react';
@@ -34,11 +35,11 @@ export default function SinglePost() {
   const doApi = async () => {
     try {
       const url = `https://jsonplaceholder.typicode.com/posts/${id}`;
-      const resp = await fetch(url);
-      const one = await resp.json();
+      const resp = await axios.get(url);
+      const one = resp.data;
 
-      if (post.id) {
-        setPost(one);
+      if (one.id) {
+        setPost(resp.data);
       } else {
         setError('error')
       }
@@ -50,8 +51,12 @@ export default function SinglePost() {
 
   return (
     <div>
-      Single Post with id: {id}
-      {post && post.body}
+      <h1>
+        Single Post with id: {id}
+      </h1>
+      <div>
+        {post && post.body}
+      </div>
     </div>
   )
 }

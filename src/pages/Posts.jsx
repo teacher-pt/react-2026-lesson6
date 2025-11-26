@@ -1,3 +1,4 @@
+import axios from 'axios';
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router';
 
@@ -12,9 +13,8 @@ export default function Posts() {
     const doApi = async () => {
         try {
             const url = 'https://jsonplaceholder.typicode.com/posts';
-            const resp = await fetch(url);
-            const arr = await resp.json();
-            setPostsList(arr);
+            const resp = await axios.get(url);
+            setPostsList(resp.data);
         }
         catch {
         }
