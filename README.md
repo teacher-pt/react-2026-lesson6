@@ -1,16 +1,78 @@
-# React + Vite
+# Lesson 6 — Routing (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small demo React application scaffolded with Vite that demonstrates client-side routing.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   Minimal Vite + React setup
+-   Client-side routing with dedicated pages: Home, About, Posts, Single Post
+-   404 handling with `PostNotFound` and `NotFound` pages
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   Vite
+-   React
+-   (React Router or a similar routing approach used in `src/App.jsx`)
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+-   Node.js 16+ and npm (or yarn / pnpm)
+
+## Getting started
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Run dev server
+
+```bash
+npm run dev
+```
+
+3. Build for production
+
+```bash
+npm run build
+```
+
+4. Preview the production build
+
+```bash
+npm run preview
+```
+
+## Project structure (important files)
+
+-   `index.html` — app entry page
+-   `src/main.jsx` — React entry, mounts the app
+-   `src/App.jsx` — application root; defines routes and layout
+-   `src/Navbar.jsx` + `Navbar.css` — top navigation
+-   `src/pages/Home.jsx` — Home page
+-   `src/pages/About.jsx` — About page
+-   `src/pages/Posts.jsx` — Posts listing
+-   `src/pages/SinglePost.jsx` — Dynamic post page (e.g., `/posts/:id`)
+-   `src/pages/PostNotFound.jsx` — Shown when a requested post is missing
+-   `src/pages/NotFound.jsx` — Generic 404 page
+
+## Routing notes
+
+-   The routes are declared in `src/App.jsx`. Look for the route that renders `SinglePost.jsx` — it typically uses a dynamic segment like `/posts/:id`.
+-   `PostNotFound.jsx` is displayed for invalid post IDs; `NotFound.jsx` handles unmatched routes.
+-   To add a new route: create a new page component under `src/pages`, then register a `<Route>` for it in `src/App.jsx`.
+
+## Resources
+
+-   React Router documentation: https://reactrouter.com
+
+## Development tips
+
+-   Keep page components small and focused — use `src/pages` to organize route targets.
+-   Use the `Navbar` component for navigation links; update it when adding new top-level routes.
+
+## License & notes
+
+-   This repository is a teaching/demo project used for routing lessons.
+-   Feel free to adapt, extend, and experiment.
